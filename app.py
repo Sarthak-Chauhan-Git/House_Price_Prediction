@@ -14,7 +14,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
 import streamlit as st
 
-from predict import predict_price
+from predict import MODEL_PATH, predict_price
+from train import train_and_save
 from preprocess import CATEGORY_VALUES
 
 st.set_page_config(
@@ -30,6 +31,13 @@ st.write(
 )
 
 st.divider()
+
+if not MODEL_PATH.exists():
+    st.info("This checkout needs a fitted model before its first prediction.")
+    if st.button("Train model", help="Train locally from the bundled dataset; no data leaves this app."):
+        with st.spinner("Fitting the model on the training partition…"):
+            train_and_save()
+        st.success("Model ready. You can now make a prediction.")
 
 col1, col2 = st.columns(2)
 
@@ -55,7 +63,7 @@ with col2:
 
 st.divider()
 
-if st.button("Predict price", type="primary", use_container_width=True):
+if st.button("Predict price", type="primary", width="stretch"):
     try:
         price = predict_price(
             longitude=longitude,
@@ -71,8 +79,8 @@ if st.button("Predict price", type="primary", use_container_width=True):
         st.success(f"### Estimated median house value: **${price:,.2f}**")
     except FileNotFoundError:
         st.error(
-            "Model files not found. Run `python src/train.py` first to "
-            "generate `models/house_model.pkl` and `models/scaler.pkl`."
+            "Model not found. Use Train model above, or run `python src/train.py` to "
+            "generate `models/house_pipeline.joblib`."
         )
 
 st.caption(
