@@ -1,4 +1,4 @@
-# 🏠 House Price Predictor
+# House Price Predictor
 
 A small end-to-end ML project that predicts median house values for California
 districts, wrapped in a Streamlit web app.
@@ -39,9 +39,8 @@ House-Price-Predictor/
 ## 1. Local setup
 
 ```bash
-# Clone your repo (after you've pushed it — see step 3 below)
-git clone https://github.com/<your-username>/House-Price-Predictor.git
-cd House-Price-Predictor
+git clone https://github.com/Sarthak-Chauhan-Git/House_Price_Prediction.git
+cd House_Price_Prediction
 
 # Create a virtual environment (recommended)
 python -m venv venv
@@ -54,7 +53,7 @@ pip install -r requirements.txt
 ## 2. Train the model
 
 The repo already ships with a trained `models/house_model.pkl` and
-`models/scaler.pkl`, so you can skip straight to step 4 (running the app).
+`models/scaler.pkl`, so you can skip straight to step 3 (running the app).
 If you change the preprocessing or want to retrain:
 
 ```bash
@@ -70,29 +69,11 @@ Quick sanity check for the prediction function:
 python src/predict.py
 ```
 
-## 3. Push the project to GitHub
+## Model artifacts
 
-From the project root:
+The repository includes fitted model and scaler files for local inference. Only load trusted pickle files; retrain from source if in doubt.
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: House Price Predictor"
-
-# Create an empty repo on GitHub first (via github.com → New repository),
-# then link and push:
-git branch -M main
-git remote add origin https://github.com/<your-username>/House-Price-Predictor.git
-git push -u origin main
-```
-
-> **Note on the model file size**: the `.pkl` files are committed intentionally
-> (not gitignored) so Streamlit Cloud can serve the app immediately without a
-> training step. `house_model.pkl` is ~15 MB, well under GitHub's 100 MB limit.
-> If you retrain with a much larger model later and hit size limits, consider
-> [Git LFS](https://git-lfs.com/).
-
-## 4. Run the app locally
+## 3. Run the app locally
 
 ```bash
 streamlit run app.py
@@ -100,15 +81,14 @@ streamlit run app.py
 
 This opens the app at `http://localhost:8501`.
 
-## 5. Deploy on Streamlit Community Cloud
+## 4. Deploy on Streamlit Community Cloud
 
-1. Make sure your repo is pushed to GitHub (step 3) and **public** (or you're
-   on a plan that supports private repos).
+1. Select this repository from your Streamlit Community Cloud account.
 2. Go to **[share.streamlit.io](https://share.streamlit.io)** and sign in with
    your GitHub account.
 3. Click **"New app"**.
 4. Select:
-   - **Repository**: `<your-username>/House-Price-Predictor`
+   - **Repository**: `Sarthak-Chauhan-Git/House_Price_Prediction`
    - **Branch**: `main`
    - **Main file path**: `app.py`
 5. Click **Deploy**. Streamlit Cloud will install `requirements.txt` and
@@ -118,7 +98,10 @@ This opens the app at `http://localhost:8501`.
 Any time you `git push` new changes to `main`, the deployed app redeploys
 automatically.
 
-## Notes / next steps
+## Limitations and next steps
+
+This model estimates median district-level values rather than individual house prices. The reported R² is a historical project result, not a guarantee on new regions or time periods.
+
 
 - To improve the model, try feature engineering (e.g. `rooms_per_household`,
   `bedrooms_per_room`, `population_per_household`) or a gradient boosting
